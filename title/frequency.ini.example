@@ -1,7 +1,8 @@
 # Frequency (native) settings. Copy to frequency.ini next to where you start the game, or point
 # FREQ_CONFIG at a file. An environment variable of the same name overrides a line here.
 
-# Disc image and memory card folder.
+# Disc image (an .iso, or the .bin of a .bin and .cue dump) and memory card folder. On the PS5 the
+# game finds the first .iso, or else .bin, in its folder by itself.
 #FREQ_DISC=Frequency (USA).iso
 #FREQ_MC=memcard
 

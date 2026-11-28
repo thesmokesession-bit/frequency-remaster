@@ -1,1 +1,1 @@
-Frequency PS5 2026-11-24 (signed updates)
+Frequency PS5 2026-11-28 (disc guide, .bin support)
