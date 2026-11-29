@@ -1,6 +1,15 @@
-Version cf87d981f, built from commit cf87d981f.
+Version 5902b986e, built from commit 5902b986e.
 
 ## Changes
+
+- The in-game updater now updates the whole title, not only the game. Each start it also checks
+  the icon, the system module, and the other files in the `PPSA64010` folder against the latest
+  release, and replaces the ones that changed, the home screen's icon included. Every file is
+  checked against a list signed with the release key before it is installed. Your settings, saves,
+  and disc image are never touched.
+- A new icon: the gem tunnel.
+
+### From the last update
 
 - Instant retry. Create restarts a solo or local song at once, and Restart in the pause menu skips
   its confirmation. INSTANT RETRY in the settings page (GAMEPLAY) turns it off.
@@ -22,7 +31,7 @@ Version cf87d981f, built from commit cf87d981f.
 
 ## Installing
 
-For a new install, unzip `Frequency-PS5-cf87d981f.zip`, put your `.iso` or `.bin` of _FreQuency_
+For a new install, unzip `Frequency-PS5-5902b986e.zip`, put your `.iso` or `.bin` of _FreQuency_
 (USA) in the `PPSA64010` folder, and copy the folder to `/data/homebrew/` on the PS5.
 
 To update, copy `eboot.bin` over the one in your `PPSA64010` folder, or let the in-game updater

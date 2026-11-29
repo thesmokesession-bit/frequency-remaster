@@ -34,6 +34,27 @@ jobs:
             echo "eboot.bin.sig is not the release key's signature of eboot.bin." >&2
             exit 1
           fi
+          # The console's updater also replaces each title file whose digest differs from the list
+          # in files.txt ("<sha256> <size> <path>" per file of title/), which the release key signs
+          # as it signs the eboot. Each file is the asset "title." and its path with '/' as '.'.
+          openssl dgst -sha256 -binary files.txt > "$RUNNER_TEMP/files.sha256"
+          if ! openssl pkeyutl -verify -pubin -inkey "$RUNNER_TEMP/update.pub" -rawin \
+            -in "$RUNNER_TEMP/files.sha256" -sigfile files.txt.sig; then
+            echo "files.txt.sig is not the release key's signature of files.txt." >&2
+            exit 1
+          fi
+          (cd title && find . -type f | sed 's|^\./||' | LC_ALL=C sort | while read -r path; do
+            printf '%s %s %s\n' "$(sha256sum "$path" | cut -d' ' -f1)" "$(stat -c %s "$path")" "$path"
+          done) > "$RUNNER_TEMP/files.txt"
+          if ! cmp -s files.txt "$RUNNER_TEMP/files.txt"; then
+            echo "files.txt does not list title/ as it is." >&2
+            diff files.txt "$RUNNER_TEMP/files.txt" >&2 || true
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/assets"
+          while read -r _ _ path; do
+            cp "title/$path" "$RUNNER_TEMP/assets/title.${path//\//.}"
+          done < files.txt
           # The title folder to copy to /data/homebrew: title/ (sce_sys, sce_module, cacert.pem,
           # frequency.ini.example) and this eboot.bin.
           zip="Frequency-PS5-${version}.zip"
@@ -41,11 +62,13 @@ jobs:
           cp -R title/. eboot.bin "$RUNNER_TEMP/zip/PPSA64010/"
           (cd "$RUNNER_TEMP/zip" && zip -qr "$GITHUB_WORKSPACE/$zip" PPSA64010)
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$tag" "$zip" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release upload "$tag" "$zip" files.txt files.txt.sig "$RUNNER_TEMP"/assets/* \
+              --clobber --repo "$GITHUB_REPOSITORY"
             gh release edit "$tag" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
             exit 0
           fi
-          gh release create "$tag" eboot.bin eboot.bin.sig "$zip" --notes-file notes.md \
+          gh release create "$tag" eboot.bin eboot.bin.sig "$zip" files.txt files.txt.sig \
+            "$RUNNER_TEMP"/assets/* --notes-file notes.md \
             --repo "$GITHUB_REPOSITORY" \
             --target "$commit" --title "$(head -n 1 title.txt)"
 name: 'PS5 release'
