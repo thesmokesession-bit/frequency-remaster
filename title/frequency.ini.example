@@ -28,8 +28,9 @@
 
 # Latency, in ms. Audio and video offsets play the sound and draw the picture that much later than
 # the game judges (negative: earlier). The input offset judges your presses that much earlier: the
-# calibration sets it (Options > Game Options, press Square, tap any button with the 12 clicks;
-# Triangle cancels) and saves it here. A positive video offset also delays catch effects with the
+# calibration sets it (Options > Game Options, press Square; the controller's microphone times 12
+# clicks from the TV, or without one you tap any button with them; Triangle cancels) and saves it
+# here. A positive video offset also delays catch effects with the
 # picture; a negative one cannot show them early. All three are on the remaster's settings too
 # (Options > Game Options, press Circle), in 5 ms steps from -250 to 250: the video and input
 # offsets apply from the next song, the audio offset from the next start. To line up a TV, play a
@@ -60,6 +61,18 @@
 # Practice loop, repeated until you quit or restart: bars (9-16), or phrases, the song's sections
 # as the HUD's song-position blocks show them (p3 or p3-4). Counted from 1.
 #FREQ_PRACTICE_LOOP=9-16
+# Instant retry (1 = on, default): Select (Create on the DualSense) restarts a solo or local song at
+# once, and Restart in the pause menu skips its confirmation. Not in online songs.
+#FREQ_QUICK_RETRY=0
+
+# Button remapping, in a song only (the menus use the standard buttons). FREQ_MAP_PRESET=left or
+# right is a one-handed layout: left catches with Left, Up, and Right on the D-pad and turns with
+# L1 and L2; right catches with Square, Triangle, and Circle and turns with R1 and R2.
+# FREQ_MAP_<BUTTON>=<BUTTON> makes a controller button act as another, over the preset (NONE turns
+# it off). The names are CROSS, CIRCLE, SQUARE, TRIANGLE, L1, R1, L2, R2, L3, R3, UP, DOWN, LEFT,
+# RIGHT, SELECT (Create), and START (Options).
+#FREQ_MAP_PRESET=right
+#FREQ_MAP_CROSS=R2
 
 # Sample playback interpolation: gaussian (default, the console's), linear, cubic, or sinc (8 taps).
 #FREQ_SPU_INTERP=sinc
@@ -87,6 +100,11 @@
 # Guests wait in the menus; the console shows a notification when a machine joins or leaves.
 #FREQ_ONLINE_ROOM=purple tunnel friday
 #FREQ_ONLINE_HOST=1
+# Online battle, on the host (1 = on): a song the host starts in Solo is a battle instead. Each
+# machine plays the song as a solo game, all starting together; the number under your score is
+# the best rival's score at the same point of the song, and the highest final score wins (the end
+# screen's title and a notification give the result). Battles save no score or progress.
+#FREQ_BATTLE=1
 # The last room Multiplayer > ONLINE opened, for one press there to open it again (these do not open
 # a room at start).
 #FREQ_ONLINE_LAST_ROOM=ace bird cat
