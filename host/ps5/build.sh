@@ -23,7 +23,7 @@ OPENSSL_ROOT=$openssl RADV_INCLUDE_ROOT=$radv/.deps/native/radv-release;"
 "$P8/docker/run.sh" "$env
     cd $tree && { [[ -f build-ps5/build.ninja ]] || cmake -S . -B build-ps5 -G Ninja -DRESONANCE_HOST=ON \
         -DENABLE_PATCHES=OFF -DCMAKE_TOOLCHAIN_FILE=$tree/cmake/ps5-toolchain.cmake > /dev/null; } &&
-    cmake build-ps5 -DFREQ_VERSION=$(git -C "$tree" rev-parse --short=9 HEAD) > /dev/null &&
+    cmake build-ps5 -DFREQ_VERSION=$(cat "$tree/host/ps5/version.txt") > /dev/null &&
     cmake --build build-ps5 -j2 -- -k 0"
 [[ ${1:-} == package ]] || exit 0
 bash "$tree/host/ps5/check-imports.sh" "$tree/build-ps5/host/resonance_host.elf" "$radv"

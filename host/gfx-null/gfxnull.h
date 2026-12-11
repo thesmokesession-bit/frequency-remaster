@@ -82,13 +82,13 @@ long long HostFixedClockNs(void);
 /** Print "EVENT <HostFrameTick()> <fixed clock ns> <text>" when FREQ_EVENTLOG is set. */
 void HostEvent(const char *pszFormat, ...);
 /**
- * Whether FREQ_WIDESCREEN=1 asks for a 16:9 picture. The game's cameras then see 4/3 wider, and
- * the 640-pixel frame is presented stretched to 16:9.
+ * Whether the picture is 16:9 (the default; FREQ_WIDESCREEN=0 keeps the original 4:3). The game's
+ * cameras then see 4/3 wider, and the 640-pixel frame is presented stretched to 16:9.
  */
 int HostWidescreen(void);
 
-/** FREQ_HUD_EDGES=1 (with FREQ_WIDESCREEN=1): the head-up display's side parts sit at the screen
- *  edges rather than in the centre 4:3 box. */
+/** In 16:9, the head-up display's side parts sit at the screen edges (the default;
+ *  FREQ_HUD_EDGES=0 keeps them in the centre 4:3 box). */
 int HostHudEdges(void);
 
 /** FREQ_TRAILS: strength of the motion trails (the text trails and the feedback blur), 0 to 1;

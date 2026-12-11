@@ -303,7 +303,7 @@ unsigned HostVblankCount() {
 int HostWidescreen() {
     static const bool bWidescreen = [] {
         const char *pszValue = getenv("FREQ_WIDESCREEN");
-        return pszValue != nullptr && strcmp(pszValue, "1") == 0;
+        return pszValue == nullptr || strcmp(pszValue, "0") != 0;
     }();
     return bWidescreen;
 }
@@ -311,7 +311,7 @@ int HostWidescreen() {
 int HostHudEdges() {
     static const bool bEdges = [] {
         const char *pszValue = getenv("FREQ_HUD_EDGES");
-        return HostWidescreen() != 0 && pszValue != nullptr && strcmp(pszValue, "1") == 0;
+        return HostWidescreen() != 0 && (pszValue == nullptr || strcmp(pszValue, "0") != 0);
     }();
     return bEdges;
 }

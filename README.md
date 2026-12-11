@@ -119,7 +119,8 @@ Every feature has a line in `frequency.ini`, and most are also on the settings p
 
 - Resolution from 1 to 6 times the PS2's. The PS5 default matches the TV's lines (5 on a 4K TV).
 - 60 or 120 frames a second. 120 needs a TV that runs at 120 Hz.
-- 16:9 widescreen, with the HUD moved to the screen edges if you want it there.
+- 16:9 widescreen with the HUD at the screen edges, both on by default. WIDESCREEN and HUD AT
+  EDGES in the DISPLAY section of the settings page bring back the original 4:3 picture and HUD.
 - Enhanced texture filtering (the default) draws the game's mip levels with 16x anisotropic
   filtering, with no shimmer on far tunnel walls. Original filtering uses the top level only, as
   the PS2 did.

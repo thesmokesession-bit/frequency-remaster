@@ -91,9 +91,9 @@ target_link_libraries(
 # host/stubs/gen-stubs.py reads the link errors by their symbol names.
 target_link_options(resonance_host PRIVATE -Wl,--no-demangle)
 
-# The commit a build is from, for the PS5 updater (ps5/ps5.c) and the crash reports
-# (core/logs.cpp); host/ps5/build.sh passes it.
-set(FREQ_VERSION "" CACHE STRING "The commit the build is made from")
+# The build's version number, for the PS5 updater (ps5/ps5.c) and the crash reports
+# (core/logs.cpp); host/ps5/build.sh passes it from host/ps5/version.txt.
+set(FREQ_VERSION "" CACHE STRING "The version number of the build")
 if(FREQ_VERSION)
   set_source_files_properties(ps5/ps5.c core/logs.cpp PROPERTIES COMPILE_DEFINITIONS
                                                                  FREQ_VERSION="${FREQ_VERSION}")

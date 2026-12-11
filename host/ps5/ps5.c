@@ -766,7 +766,7 @@ int __wrap_fcntl(int nFd, int nCommand, ...) {
 // ---- the updater ----
 
 // At start-up a thread asks the release repo (FREQ_UPDATE_REPO, owner/name) for its latest
-// release. When its tag is not this build's (FREQ_VERSION, the commit it was built from), the
+// release. When its tag is not this build's (v and FREQ_VERSION, the version number), the
 // release's eboot.bin is downloaded into the title folder in this one's place, as Perfect Eye's
 // port/src/update.c does on the PS5, and a notification says so: the new build runs from the next
 // start. The release's other title files (the icon, the modules, update-files.h) are compared with
@@ -1114,7 +1114,7 @@ static void SyncTitleFiles(const char *pszRelease, const char *pszTag) {
 
 static void *RunUpdater(void *pUnused) {
     (void)pUnused;
-    // A build that does not know its commit would take every release for an update, every start.
+    // A build that does not know its version would take every release for an update, every start.
     if (strcmp(FREQ_VERSION, "unknown") == 0) {
         fprintf(stderr, "PS5: update: this build has no version, not checking\n");
         return NULL;
@@ -1133,9 +1133,9 @@ static void *RunUpdater(void *pUnused) {
         return NULL;
     }
     SyncTitleFiles(release.pData, szTag);
-    // The release's tag ends with the commit it was built from (v1.0-abc1234, or abc1234).
-    const size_t nTag = strlen(szTag), nVersion = strlen(FREQ_VERSION);
-    if (nTag >= nVersion && strcmp(szTag + nTag - nVersion, FREQ_VERSION) == 0) {
+    // The release's tag is its version number with a leading 'v' (v1.0.0). Builds before 1.0.0
+    // matched the tag's end to their commit, so any v tag is an update to them.
+    if (strcmp(szTag[0] == 'v' ? szTag + 1 : szTag, FREQ_VERSION) == 0) {
         fprintf(stderr, "PS5: update: %s is the latest\n", szTag);
         free(release.pData);
         return NULL;
