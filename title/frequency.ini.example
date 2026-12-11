@@ -6,10 +6,11 @@
 #FREQ_DISC=Frequency (USA).iso
 #FREQ_MC=memcard
 
-# Display: frame rate 60 or 120; resolution factor (1 = PS2, 6 = 4K); 16:9 widescreen (1 = on).
+# Display: frame rate 60 or 120; resolution factor (1 = PS2, 6 = 4K); 16:9 widescreen (default; 0
+# keeps the original 4:3).
 #FREQ_FPS=120
 #FREQ_SCALE=6
-#FREQ_WIDESCREEN=1
+#FREQ_WIDESCREEN=0
 # PS5: FREQ_SCALE defaults to what covers the TV's lines (5 on a 4K set); FREQ_FPS=120 suits a TV
 # that the log shows at 119880 mHz. Linux: FREQ_GFX=vulkan draws with Vulkan (a -DPS2GFX_VULKAN=ON build).
 #FREQ_GFX=vulkan
@@ -77,8 +78,8 @@
 # Sample playback interpolation: gaussian (default, the console's), linear, cubic, or sinc (8 taps).
 #FREQ_SPU_INTERP=sinc
 
-# HUD at the screen edges in 16:9 (1 = on; needs FREQ_WIDESCREEN=1).
-#FREQ_HUD_EDGES=1
+# HUD at the screen edges in 16:9 (default; 0 keeps it in the centre 4:3 box).
+#FREQ_HUD_EDGES=0
 # Strength of the motion trails (score text trails, feedback blur): 1 = original, 0.5, 0 = off.
 #FREQ_TRAILS=0.5
 # Player colours (gems, catcher, pointer, lane, HUD): original, or cb for colours that stay

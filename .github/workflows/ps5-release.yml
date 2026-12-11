@@ -15,13 +15,13 @@ jobs:
           GH_TOKEN: '${{ github.token }}'
         name: 'Publish eboot.bin and the title folder as the release in tag.txt'
         run: |
-          # build.txt has the build's nine-character version, then the full source commit. The
-          # updater matches the last nine characters of the tag to the running build's version.
+          # build.txt has the build's version number (host/ps5/version.txt), then the full source
+          # commit. The updater takes a tag of v and its own version for the build it runs.
           tag="$(head -n 1 tag.txt)"
           version="$(sed -n 1p build.txt)"
           commit="$(sed -n 2p build.txt)"
-          if [[ "$tag" != *"$version" ]] || ! strings eboot.bin | grep -qx "$version"; then
-            echo "eboot.bin is not build ${version}, or tag ${tag} does not end with it." >&2
+          if [[ "$tag" != "v$version" ]] || ! strings eboot.bin | grep -qx "$version"; then
+            echo "eboot.bin is not build ${version}, or tag ${tag} is not v${version}." >&2
             exit 1
           fi
           # The console installs a release only with this key's signature (host/ps5/update-sig.c).
